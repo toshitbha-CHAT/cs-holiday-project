@@ -2,11 +2,7 @@
 books = []
 students = []
 issued_books = []
-
-# Stack for undo actions
 action_stack = []
-
-# Helper functions
 def add_book():
     title = input("Enter book title: ")
     author = input("Enter author: ")
@@ -39,7 +35,7 @@ def view_students():
 def issue_book():
     book_id = int(input("Enter Book ID to issue: "))
     student_id = int(input("Enter Student ID: "))
-    # Find book
+    
     book = next((b for b in books if b['id'] == book_id), None)
     if book and book['available']:
         book['available'] = False
@@ -51,11 +47,11 @@ def issue_book():
 
 def return_book():
     book_id = int(input("Enter Book ID to return: "))
-    # Find book
+   
     book = next((b for b in books if b['id'] == book_id), None)
     if book and not book['available']:
         book['available'] = True
-        # Remove from issued_books
+       
         issued_books[:] = [ib for ib in issued_books if ib['book_id'] != book_id]
         print("Book returned.")
         action_stack.append(('return_book', book_id))
@@ -71,7 +67,7 @@ def undo_last_action():
 
     if action_type == 'add_book':
         book_id = action[1]
-        # Remove the book
+        
         global books
         books = [b for b in books if b['id'] != book_id]
         print("Undo: Added book removed.")
@@ -85,7 +81,7 @@ def undo_last_action():
         book = next((b for b in books if b['id'] == book_id), None)
         if book:
             book['available'] = True
-        # Remove from issued_books
+   
         issued_books[:] = [ib for ib in issued_books if ib['book_id'] != book_id]
         print("Undo: Book issuance reverted.")
     elif action_type == 'return_book':
@@ -93,11 +89,10 @@ def undo_last_action():
         book = next((b for b in books if b['id'] == book_id), None)
         if book:
             book['available'] = False
-        # Re-add to issued_books if needed
-        # For simplicity, ignoring student info here
+     
         print("Undo: Book return reverted.")
 
-# Main menu
+
 def main():
     while True:
         print("\n--- Library Management ---")
